@@ -49,11 +49,16 @@
     // The loading sequence plays only when the Map itself is opened or refreshed (not one of its
     // views); a refresh on any other page simply reopens that page.
     document.documentElement.setAttribute('data-theme-after', t);
-    if (location.hash === '#theproject') history.replaceState(null, '', '#the-map/theproject');   // (the About page's address: now a view of the Map)
+    // Former Map addresses (#the-map, #the-map/…) lead on to the bare ones: the Map's opening has no
+    // address of its own, and each view has its own (#theproject, #concepts, …).
+    (function (h) {
+      if (h === '#the-map' || h === '#') history.replaceState(null, '', location.pathname + location.search);
+      else if (h.indexOf('#the-map/') === 0) history.replaceState(null, '', '#' + (h.slice(9) === 'civilisation-research-paradigm' ? 'concepts' : h.slice(9)));
+    })(location.hash);
     // Former addresses (a renamed section, merged entries) lead on to their pages.
     window.MOVED = { 'life-world-system': 'viable-life-world-system', 'demons-of-techno-capitalism': 'demons-of-surveillance-capitalism', 'epistemic-uncertainty-and-cluelessness': 'epistemic-uncertainty', 'critical-social-theory': 'critical-theory', 'civilisational-alignment': 'civilisation-alignment', 'generator-functions': 'generative-dynamics', 'moral-economy': 'amoral-economy', 'prometheus': 'prometheanism', 'political-economy': 'critical-political-economy', 'technological-infrastructure': 'infra-structure', 'freedom': 'positive-and-negative-freedom', 'rights': 'human-and-non-human-rights', 'justice': 'critical-theory-of-justice', 'coherence-of-civilisations': 'convergence-of-civilisations' };
     if (MOVED[location.hash.slice(1)]) history.replaceState(null, '', '#' + MOVED[location.hash.slice(1)]);
-    var h = location.hash, onMap = !h || h === '#' || h === '#the-map';
+    var h = location.hash, onMap = !h || h === '#';
     if (!onMap) document.documentElement.classList.add('no-loadin');
     // The loading screen is shown in the system's theme, as the rest of the site is.
     else {
@@ -2084,9 +2089,9 @@
     <ul id="search-results" role="listbox" hidden></ul>
   </div>
   <div class="side-icons">
-    <a href="#the-map/civilisation-research-paradigm" data-page="the-map" aria-label="The Map"><svg viewBox="-9.5 -9.5 118.9 118.9" aria-hidden="true"><polygon points="6,22 36,10 64,22 94,10 94,78 64,90 36,78 6,90"/><line x1="36" y1="10" x2="36" y2="78"/><line x1="64" y1="22" x2="64" y2="90"/></svg></a>
-    <a href="#the-map/civilisation-research-landscape" data-page="landscape" aria-label="The Landscape"><svg viewBox="-6 -6 112 112" aria-hidden="true"><polyline points="4,86 36,38 56,66 70,48 96,86"/><line x1="4" y1="86" x2="96" y2="86"/><circle cx="74" cy="22" r="9"/></svg></a>
-    <a href="#the-map/theproject" data-page="home" aria-label="About"><svg viewBox="-4.1 -4.1 108.1 108.1" aria-hidden="true"><circle cx="50" cy="50" r="40"/><line x1="50" y1="44" x2="50" y2="72"/><line x1="50" y1="28" x2="50" y2="31"/></svg></a>
+    <a href="#concepts" data-page="the-map" aria-label="The Map"><svg viewBox="-9.5 -9.5 118.9 118.9" aria-hidden="true"><polygon points="6,22 36,10 64,22 94,10 94,78 64,90 36,78 6,90"/><line x1="36" y1="10" x2="36" y2="78"/><line x1="64" y1="22" x2="64" y2="90"/></svg></a>
+    <a href="#civilisation-research-landscape" data-page="landscape" aria-label="The Landscape"><svg viewBox="-6 -6 112 112" aria-hidden="true"><polyline points="4,86 36,38 56,66 70,48 96,86"/><line x1="4" y1="86" x2="96" y2="86"/><circle cx="74" cy="22" r="9"/></svg></a>
+    <a href="#theproject" data-page="home" aria-label="About"><svg viewBox="-4.1 -4.1 108.1 108.1" aria-hidden="true"><circle cx="50" cy="50" r="40"/><line x1="50" y1="44" x2="50" y2="72"/><line x1="50" y1="28" x2="50" y2="31"/></svg></a>
     <a href="#search" data-page="search" aria-label="Search" aria-keyshortcuts="/"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="42" cy="42" r="28"/><line x1="63" y1="63" x2="90" y2="90"/></svg></a>
     <a href="#infinite" data-page="infinite" aria-label="Infinite" hidden><svg viewBox="-6.8 -6.8 113.5 113.5" aria-hidden="true"><rect x="8" y="30" width="62" height="58"/><polyline points="22,30 22,21 80,21 80,72 70,72"/><polyline points="36,21 36,12 92,12 92,60 80,60"/></svg></a>
   </div>
@@ -2101,11 +2106,11 @@
 </div>
 <header id="site-header">
   <div class="head-inner">
-    <a class="head-title" href="#the-map">Civilisational</a>
+    <a class="head-title" href="#">Civilisational</a>
     <nav class="head-icons" aria-label="Site">
-      <a href="#the-map/civilisation-research-paradigm" data-page="the-map" aria-label="The Map" title="The Map"><svg viewBox="-9.5 -9.5 118.9 118.9" aria-hidden="true"><polygon points="6,22 36,10 64,22 94,10 94,78 64,90 36,78 6,90"/><line x1="36" y1="10" x2="36" y2="78"/><line x1="64" y1="22" x2="64" y2="90"/></svg></a>
-      <a href="#the-map/civilisation-research-landscape" data-page="landscape" aria-label="The Landscape" title="The Landscape"><svg viewBox="-6 -6 112 112" aria-hidden="true"><polyline points="4,86 36,38 56,66 70,48 96,86"/><line x1="4" y1="86" x2="96" y2="86"/><circle cx="74" cy="22" r="9"/></svg></a>
-      <a href="#the-map/theproject" data-page="home" aria-label="About" title="About"><svg viewBox="-4.1 -4.1 108.1 108.1" aria-hidden="true"><circle cx="50" cy="50" r="40"/><line x1="50" y1="44" x2="50" y2="72"/><line x1="50" y1="28" x2="50" y2="31"/></svg></a>
+      <a href="#concepts" data-page="the-map" aria-label="The Map" title="The Map"><svg viewBox="-9.5 -9.5 118.9 118.9" aria-hidden="true"><polygon points="6,22 36,10 64,22 94,10 94,78 64,90 36,78 6,90"/><line x1="36" y1="10" x2="36" y2="78"/><line x1="64" y1="22" x2="64" y2="90"/></svg></a>
+      <a href="#civilisation-research-landscape" data-page="landscape" aria-label="The Landscape" title="The Landscape"><svg viewBox="-6 -6 112 112" aria-hidden="true"><polyline points="4,86 36,38 56,66 70,48 96,86"/><line x1="4" y1="86" x2="96" y2="86"/><circle cx="74" cy="22" r="9"/></svg></a>
+      <a href="#theproject" data-page="home" aria-label="About" title="About"><svg viewBox="-4.1 -4.1 108.1 108.1" aria-hidden="true"><circle cx="50" cy="50" r="40"/><line x1="50" y1="44" x2="50" y2="72"/><line x1="50" y1="28" x2="50" y2="31"/></svg></a>
       <a href="#infinite" data-page="infinite" aria-label="Infinite" title="Infinite" hidden><svg viewBox="-6.8 -6.8 113.5 113.5" aria-hidden="true"><rect x="8" y="30" width="62" height="58"/><polyline points="22,30 22,21 80,21 80,72 70,72"/><polyline points="36,21 36,12 92,12 92,60 80,60"/></svg></a>
       <a href="#search" class="head-search" data-page="search" aria-label="Search concepts" title="Search ( / )" aria-keyshortcuts="/">
         <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="42" cy="42" r="28"/><line x1="63" y1="63" x2="90" y2="90"/></svg>
@@ -2152,15 +2157,15 @@
 
         '<h2>Project Context</h2>',
         '<aside class="sidenote" data-sn="1"><span class="sn-num">1</span>The Civilisational Map is an independent project that is not affiliated with the <a href="#civilization-research-institute">Civilization Research Institute</a>.</aside>',
-        '<p><span class="sn-anchor" data-sn="1">The Civilisation Theory Map is inspired by <a href="https://consilienceproject.org/glossary/">the glossary of <em>The Consilience Project</em></a> (ported over to this site <a href="#the-map/consilience-project">here</a>) and the metacrisis frame of the <a href="https://civilizationresearchinstitute.org/"><em>Civilization Research Institute</em></a>.<sup class="sn-ref">1</sup></span> More broadly, Civilisation Theory is a critical dialectical synthesis of three core clusters of intellectual subcultures:</p>',
+        '<p><span class="sn-anchor" data-sn="1">The Civilisation Theory Map is inspired by <a href="https://consilienceproject.org/glossary/">the glossary of <em>The Consilience Project</em></a> (ported over to this site <a href="#consilience-project">here</a>) and the metacrisis frame of the <a href="https://civilizationresearchinstitute.org/"><em>Civilization Research Institute</em></a>.<sup class="sn-ref">1</sup></span> More broadly, Civilisation Theory is a critical dialectical synthesis of three core clusters of intellectual subcultures:</p>',
         '<ul>',
         '<li><strong>The Meta-space:</strong> oriented around the metacrisis, metamodernism and metatheory (also metaphysics, metanarrative, metasystem, metarationality, metacognition)</li>',
         '<li><strong>The PARA-academic space:</strong> encompassing progress studies, AI alignment, rationalism and effective altruism (also existential risk studies).</li>',
         '<li><strong>The Cybernetic Economics lineage:</strong> across Buckminster Fuller (1969), Jacque Fresco (1985), Stafford Beer (1971), Daniel Schmachtenberger (2017, 21), Peter Joseph (2014, 17, 25)</li>',
         '</ul>',
 
-        '<h2 class="has-icon"><a class="h-icon" href="#the-map/civilisation-research-paradigm" aria-label="The Map"><svg viewBox="-9.5 -9.5 118.9 118.9" aria-hidden="true"><polygon points="6,22 36,10 64,22 94,10 94,78 64,90 36,78 6,90"/><line x1="36" y1="10" x2="36" y2="78"/><line x1="64" y1="22" x2="64" y2="90"/></svg></a>The Map</h2>',
-        '<p><a href="#the-map">The map</a> has four subpages for – concepts of the <a href="#the-map/civilisation-research-paradigm">civilisation research paradigm</a>, nodes in the <a href="#the-map/civilisation-research-landscape">civilisation research landscape</a>, my own <a href="#the-map/conceptual-engineerings">conceptual engineerings</a> and an <a href="#the-map/a-z">alphabetical A–Z</a> (this can also be navigated via the sidebar).</p>',
+        '<h2 class="has-icon"><a class="h-icon" href="#concepts" aria-label="The Map"><svg viewBox="-9.5 -9.5 118.9 118.9" aria-hidden="true"><polygon points="6,22 36,10 64,22 94,10 94,78 64,90 36,78 6,90"/><line x1="36" y1="10" x2="36" y2="78"/><line x1="64" y1="22" x2="64" y2="90"/></svg></a>The Map</h2>',
+        '<p><a href="#">The map</a> has four subpages for – concepts of the <a href="#concepts">civilisation research paradigm</a>, nodes in the <a href="#civilisation-research-landscape">civilisation research landscape</a>, my own <a href="#conceptual-engineerings">conceptual engineerings</a> and an <a href="#a-z">alphabetical A–Z</a> (this can also be navigated via the sidebar).</p>',
         '<!--TOTALS-->',
 
         '<h2 class="has-icon"><a class="h-icon" href="https://maxramsahoye.github.io/max/" aria-label="Max Ramsahoye"><svg viewBox="-9.5 -9.5 118.9 118.9" aria-hidden="true"><polygon points="10,90 10,10 30,10 50,40 70,10 90,10 90,90 70,90 70,46 50,74 30,46 30,90"/></svg></a>The Cartographer</h2>',
@@ -5821,7 +5826,7 @@
         + '<li><strong>Macro:</strong> civilisation at the largest scales of time, society and action – its history (<a href="#macrohistory">macrohistory</a>), its social structures (<a href="#macrosociology">macrosociology</a>), and the strategy by which its long-run trajectory might be steered (<a href="#macrostrategy">macrostrategy</a>).</li>'
         + '<li><strong>Theory:</strong> the theory of civilisation itself (<a href="#civilisation-theory">civilisation theory</a>), and the meta-level frames on which any such theory rests – its picture of reality (<a href="#metaphysics">metaphysics</a>), the story it tells of history (<a href="#metanarrative">metanarrative</a>) and the reasoning by which it knows (<a href="#metarationality">metarationality</a>).</li>'
         + '</ul>'
-        + '<p>Read together, the four sets move from mechanism to meaning to scale to theory: what civilisation is and could be, how it is framed and experienced, where it has come from and might go, and how it can be understood at all. The paradigm is the backbone of <a href="#the-map">the map</a>, and the starting point of its curated sequence.</p>'
+        + '<p>Read together, the four sets move from mechanism to meaning to scale to theory: what civilisation is and could be, how it is framed and experienced, where it has come from and might go, and how it can be understood at all. The paradigm is the backbone of <a href="#">the map</a>, and the starting point of its curated sequence.</p>'
     },
     {
       id: 'the-wizarding-away-of-the-state',
@@ -9793,7 +9798,7 @@
       kind: 'node',
       parent: 'civilisation-research-landscape',
       tags: ['landscape'],
-      html: '<p><em>The Consilience Project</em> is a publication and research initiative, associated with Daniel Schmachtenberger, that produces essays on the metacrisis, sensemaking and the epistemic commons, aiming to improve public understanding of the forces shaping civilisation’s trajectory. Its <a href="#the-map/consilience-project">glossary</a> is one of this map’s main sources.</p><h2>Development in Progress (2024)</h2><p>Argues that the prevailing idea of progress is developmentally immature: it ignores or downplays the scale of its side effects, and the essay re-examines the progress narrative’s standard claims about life expectancy, education, poverty and violence.</p><h2>The Case Against Naive Technocapitalist Optimism (2022)</h2><p>A critique of the view that technology and markets will by themselves solve the problems they create – the outlook described in this map as <a href="#technocapitalism">technocapitalism</a>.</p><h2>Technology is Not Values Neutral: Ending the Reign of Nihilistic Design (2021)</h2><p>Argues that technologies are never neutral tools: they carry values, shape the people who use them and change societies, so their design must be judged by its effects on human and social life.</p>'
+      html: '<p><em>The Consilience Project</em> is a publication and research initiative, associated with Daniel Schmachtenberger, that produces essays on the metacrisis, sensemaking and the epistemic commons, aiming to improve public understanding of the forces shaping civilisation’s trajectory. Its <a href="#consilience-project">glossary</a> is one of this map’s main sources.</p><h2>Development in Progress (2024)</h2><p>Argues that the prevailing idea of progress is developmentally immature: it ignores or downplays the scale of its side effects, and the essay re-examines the progress narrative’s standard claims about life expectancy, education, poverty and violence.</p><h2>The Case Against Naive Technocapitalist Optimism (2022)</h2><p>A critique of the view that technology and markets will by themselves solve the problems they create – the outlook described in this map as <a href="#technocapitalism">technocapitalism</a>.</p><h2>Technology is Not Values Neutral: Ending the Reign of Nihilistic Design (2021)</h2><p>Argues that technologies are never neutral tools: they carry values, shape the people who use them and change societies, so their design must be judged by its effects on human and social life.</p>'
     },
     {
       id: 'institute-of-applied-metatheory',
@@ -12021,7 +12026,7 @@
   });
   // The landscape's places: a listing's path starts L:section, then h:group (or a heading), q: for a
   // quiet heading (left out of tree strings), and the nodes above it; its tree string starts at the landscape.
-  var CRL_HEAD = { title: 'Civilisation Research Landscape', heading: true, crl: true, href: '#the-map/civilisation-research-landscape' };
+  var CRL_HEAD = { title: 'Civilisation Research Landscape', heading: true, crl: true, href: '#civilisation-research-landscape' };
   function landSec(title) { return LANDSCAPE.filter(function (sec) { return sec.title === title; })[0]; }
   function landscapeLoc(id) {   // (the first place a node is listed on the landscape)
     var found = null;
@@ -12958,8 +12963,8 @@
   }
 
   // The addresses of the Map's five views
-  var MAP_VIEWS = { ab: 'theproject', cs: 'civilisation-research-paradigm', rl: 'civilisation-research-landscape', az: 'a-z', ce: 'conceptual-engineerings', cp: 'consilience-project' };
-  function mapViewHref(v) { return '#the-map/' + MAP_VIEWS[v]; }
+  var MAP_VIEWS = { ab: 'theproject', cs: 'concepts', rl: 'civilisation-research-landscape', az: 'a-z', ce: 'conceptual-engineerings', cp: 'consilience-project' };
+  function mapViewHref(v) { return '#' + MAP_VIEWS[v]; }
   // The A–Z's letters fill three columns in reading order with no later letter set higher than an
   // earlier one: each goes, in turn, to whichever column lets it start highest, but never above
   // the letter before it (pushed down to that letter's line where need be).
@@ -12999,21 +13004,27 @@
   var viewPause = 60;   // (before a view's address brings the view up)
   function render() {
     var id = decodeURIComponent(location.hash.replace(/^#/, ''));
+    // (former Map addresses, #the-map and #the-map/…, lead on to the bare ones; a bare # is dropped)
+    if (id === 'the-map/civilisation-research-paradigm') id = 'concepts';
+    else if (id.indexOf('the-map/') === 0) id = id.slice(8);
+    else if (id === 'the-map') id = '';
+    if (id !== decodeURIComponent(location.hash.replace(/^#/, '')) || /#$/.test(location.href)) history.replaceState(null, '', id ? '#' + id : location.pathname + location.search);
     if (MOVED[id]) { id = MOVED[id]; history.replaceState(null, '', '#' + id); }
-    if (id === ROOT.id) { id = 'the-map/' + MAP_VIEWS.ab; history.replaceState(null, '', '#' + id); }   // (the About page is now a view of the Map)
     if (id === 'infinite' && !SHOW_INFINITE) id = '';
-    // The Map's five views have their own addresses (#the-map/…): the Map, opened on that view.
+    // The Map's views have their own addresses (#theproject, #concepts, …): the Map, opened on that
+    // view. With no address at all, the Map's opening.
     var mapView = null;
-    Object.keys(MAP_VIEWS).forEach(function (v) { if (id === 'the-map/' + MAP_VIEWS[v]) mapView = v; });
+    Object.keys(MAP_VIEWS).forEach(function (v) { if (id === MAP_VIEWS[v]) mapView = v; });
     if (mapView) { document.documentElement.setAttribute('data-index', mapView); id = 'the-map'; }
+    if (!id) id = 'the-map';
     var c = byId[id] || PAGES[id] || ROOT;
     document.getElementById('entry').innerHTML =
       (crumbsHtml(c) ? '<p class="tree-string" data-for="' + c.id + '">' + crumbsHtml(c) + '</p>' : '') +
       tagsHtml(c) +
       (c.id === 'the-map' ? '<p class="hero-quote">“All maps are wrong, but some are useful”</p>' : '') +   // (the Map's epigraph, above its title)
-      '<h1>' + (c.id === 'the-map' ? '<a class="h1-home" href="#the-map">' + esc(c.title) + '</a>' : esc(c === ROOT ? 'Civilisational: The Civilisation Theory Map' : c.title)) +   // (the Map's title leads back to its opening screen)
+      '<h1>' + (c.id === 'the-map' ? '<a class="h1-home" href="#">' + esc(c.title) + '</a>' : esc(c === ROOT ? 'Civilisational: The Civilisation Theory Map' : c.title)) +   // (the Map's title leads back to its opening screen)
         // (the Map's title carries a small ⓘ to the About page, as in the header)
-        (c.id === 'the-map' ? '<a class="h1-about" href="#the-map/theproject" aria-label="About" title="About"><svg viewBox="-4.1 -4.1 108.1 108.1" aria-hidden="true"><circle cx="50" cy="50" r="40"/><line x1="50" y1="44" x2="50" y2="72"/><line x1="50" y1="28" x2="50" y2="31"/></svg></a>' : '') + '</h1>' +
+        (c.id === 'the-map' ? '<a class="h1-about" href="#theproject" aria-label="About" title="About"><svg viewBox="-4.1 -4.1 108.1 108.1" aria-hidden="true"><circle cx="50" cy="50" r="40"/><line x1="50" y1="44" x2="50" y2="72"/><line x1="50" y1="28" x2="50" y2="31"/></svg></a>' : '') + '</h1>' +
       (c.subtitle ? '<p class="entry-subtitle">' + esc(c.subtitle) + '</p>' : '') +   // (an entry's subtitle, beneath its title)
       '<div class="description">' + c.html.replace('<!--INDEX-->', indexHtml()).replace('<!--SLIDES-->', slidesHtml()).replace('<!--SEARCH-->', searchPageHtml()).replace('<!--TOTALS-->', totalsHtml()).replace('<!--FICTION-->', fictionListHtml()).replace('<!--REVIEW-->', reviewListHtml()) +
       ((isConcept(c) || c.kind === 'node') && !PAGES[c.id] ? endSectionsHtml(c) : '') +   // (landscape nodes too)
@@ -13062,7 +13073,7 @@
     // Opened at a view's address: bring the view up (once the opening screen has loaded).
     else if (mapView) (function waitThenShow() {
       if (document.documentElement.classList.contains('loading-topo')) { setTimeout(waitThenShow, 200); return; }
-      setTimeout(function () { if (location.hash === '#the-map/' + MAP_VIEWS[mapView]) { setMapTail(); joinSeqRules(); toMapView(); } }, viewPause);
+      setTimeout(function () { if (location.hash === mapViewHref(mapView)) { setMapTail(); joinSeqRules(); toMapView(); } }, viewPause);
       viewPause = 60;
     })();
     onScroll();
@@ -13146,9 +13157,9 @@
   function backFallback() {
     var c = CURRENT_ENTRY, root = document.documentElement;
     if (!c || c === ROOT || PAGES[c.id] || root.classList.contains('main-page') || root.classList.contains('page-map')) return null;
-    if (c.cpOnly) return '#the-map/consilience-project';
+    if (c.cpOnly) return '#consilience-project';
     var path = crumbPath(c);
-    return c.kind === 'node' || (path && path[0] === CRL_HEAD) ? '#the-map/civilisation-research-landscape' : '#the-map/civilisation-research-paradigm';
+    return c.kind === 'node' || (path && path[0] === CRL_HEAD) ? '#civilisation-research-landscape' : '#concepts';
   }
   function updateBack() { backBtn.disabled = trail.length < 2 && !backFallback(); }
   backBtn.addEventListener('click', function () {
@@ -13193,7 +13204,7 @@
     document.documentElement.setAttribute('data-index', view);
     // Once the Map has opened: the view below its tab line, the tab line brought up to the top.
     setTimeout(function () {
-      if (location.hash !== '#the-map') return;
+      if (location.hash) return;   // (the Map's opening has no address)
       setMapTail(); joinSeqRules(); toMapView();
     }, 500);
   });
@@ -13213,7 +13224,7 @@
   // A link to the Map view already open (e.g. an ⓘ while on About the Project): the address does
   // not change, so the view is brought up here instead.
   document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href^="#the-map/"]');
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
     if (!a || a.getAttribute('href') !== location.hash) return;
     var view = Object.keys(MAP_VIEWS).filter(function (v) { return mapViewHref(v) === location.hash; })[0];
     if (!view || !document.documentElement.classList.contains('page-map')) return;
@@ -13267,14 +13278,14 @@
   var viewFadeTimer;
   function deselectAll() {
     var root = document.documentElement;
-    if (!root.classList.contains('page-map')) { root.setAttribute('data-index', 'none'); location.hash = '#the-map'; return; }
+    if (!root.classList.contains('page-map')) { root.setAttribute('data-index', 'none'); location.hash = ''; return; }
     if (root.getAttribute('data-index') === 'none') { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
     clearTimeout(viewFadeTimer);
     root.classList.add('view-fading');
     viewFadeTimer = setTimeout(function () {
       root.setAttribute('data-index', 'none');
       root.classList.remove('tabs-away');
-      history.replaceState(null, '', '#the-map'); trail[trail.length - 1].hash = location.hash;
+      history.replaceState(null, '', location.pathname + location.search); trail[trail.length - 1].hash = location.hash;
       setMapTail();
       window.scrollTo({ top: 0, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
       requestAnimationFrame(function () { root.classList.remove('view-fading'); });
@@ -13851,7 +13862,7 @@
     // Clicking elsewhere closes the results (the query stays, to reopen on focus).
     document.addEventListener('pointerdown', function (e) { if (!e.target.closest('#map-search')) box.hidden = true; });
     input.addEventListener('focus', function () { if (input.value.trim()) run(); });
-    window.addEventListener('hashchange', function () { if (location.hash.indexOf('#the-map') !== 0) clear(); });
+    window.addEventListener('hashchange', function () { if (!document.documentElement.classList.contains('page-map')) clear(); });
   })();
 
   // ---------- Search page (the header's search icon, or pressing /) ----------
@@ -14707,7 +14718,7 @@
     function li(inner) { return '<li>' + inner + '</li>'; }
     f.innerHTML = '<div class="foot-inner"><div class="foot-main">' +
       '<div class="foot-lede">' +
-        '<p class="foot-title"><a href="#the-map">Civilisation Theory Map</a></p>' +
+        '<p class="foot-title"><a href="#">Civilisation Theory Map</a></p>' +
         '<p class="foot-desc">A map of the ideas needed to understand civilisation and the crises it faces – how it works, how it could be redesigned, and how it might change course. It brings these ideas together in one structure, alongside a guide to the people, organisations and movements working in this broadly-conceived space. The aim is a shared knowledge base: to help us understand civilisation and shape its future together.</p>' +
         '<p class="foot-stats"><span>' + concepts.length + ' Concepts</span> <span>' + coined + ' Conceptual Engineerings</span></p>' +
       '</div>' +
@@ -14717,7 +14728,7 @@
           document.querySelector('#site-header .head-icons').innerHTML.replace(/ data-page="[^"]*"/g, '') + '</nav>' +
         '</div><div class="foot-col foot-sections"><p class="foot-head">The Map</p><div class="foot-secs"><ul>' +
         [['ab', 'About the Project'], ['cs', 'Civilisation Research Paradigm'], ['rl', 'Civilisation Research Landscape'], ['ce', 'Conceptual Engineerings'], ['az', 'Alphabetical A–Z']].map(function (v) {
-          return '<li><a href="#the-map" data-view-link="' + v[0] + '">' + v[1] + '</a></li>';   // (each opens its page of the Map, as its tab does)
+          return '<li><a href="#" data-view-link="' + v[0] + '">' + v[1] + '</a></li>';   // (each opens its page of the Map, as its tab does)
         }).join('') + '</ul>' +
       '</div></div></div></div>' +
       '</div>';
@@ -14765,7 +14776,7 @@
   var keepView = Object.keys(MAP_VIEWS).some(function (v) { return location.hash === mapViewHref(v); });
   // A view opened directly shows the Map's opening, its terrain risen, for a moment before gliding down to it.
   if (noLoadIn && keepView) viewPause = 900;
-  if (!noLoadIn && !keepView) history.replaceState(null, '', location.pathname + location.search + '#the-map');
+  if (!noLoadIn && !keepView) history.replaceState(null, '', location.pathname + location.search);
   trail[0].hash = location.hash;   // (the Back trail starts from the page opened)
   // …at its top: the browser is not to restore an earlier scroll position on reload.
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
