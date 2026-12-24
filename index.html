@@ -50,10 +50,10 @@
     // views); a refresh on any other page simply reopens that page.
     document.documentElement.setAttribute('data-theme-after', t);
     // Former Map addresses (#the-map, #the-map/…) lead on to the bare ones: the Map's opening has no
-    // address of its own, and each view has its own (#theproject, #concepts, …).
+    // address of its own, and each view has its own (#theproject, #civilisation-research-paradigm, …).
     (function (h) {
       if (h === '#the-map' || h === '#') history.replaceState(null, '', location.pathname + location.search);
-      else if (h.indexOf('#the-map/') === 0) history.replaceState(null, '', '#' + (h.slice(9) === 'civilisation-research-paradigm' ? 'concepts' : h.slice(9)));
+      else if (h.indexOf('#the-map/') === 0) history.replaceState(null, '', '#' + h.slice(9));
     })(location.hash);
     // Former addresses (a renamed section, merged entries) lead on to their pages.
     window.MOVED = { 'life-world-system': 'viable-life-world-system', 'demons-of-techno-capitalism': 'demons-of-surveillance-capitalism', 'epistemic-uncertainty-and-cluelessness': 'epistemic-uncertainty', 'critical-social-theory': 'critical-theory', 'civilisational-alignment': 'civilisation-alignment', 'generator-functions': 'generative-dynamics', 'moral-economy': 'amoral-economy', 'prometheus': 'prometheanism', 'political-economy': 'critical-political-economy', 'technological-infrastructure': 'infra-structure', 'freedom': 'positive-and-negative-freedom', 'rights': 'human-and-non-human-rights', 'justice': 'critical-theory-of-justice', 'coherence-of-civilisations': 'convergence-of-civilisations' };
@@ -2089,7 +2089,7 @@
     <ul id="search-results" role="listbox" hidden></ul>
   </div>
   <div class="side-icons">
-    <a href="#concepts" data-page="the-map" aria-label="The Map"><svg viewBox="-9.5 -9.5 118.9 118.9" aria-hidden="true"><polygon points="6,22 36,10 64,22 94,10 94,78 64,90 36,78 6,90"/><line x1="36" y1="10" x2="36" y2="78"/><line x1="64" y1="22" x2="64" y2="90"/></svg></a>
+    <a href="#civilisation-research-paradigm" data-page="the-map" aria-label="The Map"><svg viewBox="-9.5 -9.5 118.9 118.9" aria-hidden="true"><polygon points="6,22 36,10 64,22 94,10 94,78 64,90 36,78 6,90"/><line x1="36" y1="10" x2="36" y2="78"/><line x1="64" y1="22" x2="64" y2="90"/></svg></a>
     <a href="#civilisation-research-landscape" data-page="landscape" aria-label="The Landscape"><svg viewBox="-6 -6 112 112" aria-hidden="true"><polyline points="4,86 36,38 56,66 70,48 96,86"/><line x1="4" y1="86" x2="96" y2="86"/><circle cx="74" cy="22" r="9"/></svg></a>
     <a href="#theproject" data-page="home" aria-label="About"><svg viewBox="-4.1 -4.1 108.1 108.1" aria-hidden="true"><circle cx="50" cy="50" r="40"/><line x1="50" y1="44" x2="50" y2="72"/><line x1="50" y1="28" x2="50" y2="31"/></svg></a>
     <a href="#search" data-page="search" aria-label="Search" aria-keyshortcuts="/"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="42" cy="42" r="28"/><line x1="63" y1="63" x2="90" y2="90"/></svg></a>
@@ -2108,7 +2108,7 @@
   <div class="head-inner">
     <a class="head-title" href="#">Civilisational</a>
     <nav class="head-icons" aria-label="Site">
-      <a href="#concepts" data-page="the-map" aria-label="The Map" title="The Map"><svg viewBox="-9.5 -9.5 118.9 118.9" aria-hidden="true"><polygon points="6,22 36,10 64,22 94,10 94,78 64,90 36,78 6,90"/><line x1="36" y1="10" x2="36" y2="78"/><line x1="64" y1="22" x2="64" y2="90"/></svg></a>
+      <a href="#civilisation-research-paradigm" data-page="the-map" aria-label="The Map" title="The Map"><svg viewBox="-9.5 -9.5 118.9 118.9" aria-hidden="true"><polygon points="6,22 36,10 64,22 94,10 94,78 64,90 36,78 6,90"/><line x1="36" y1="10" x2="36" y2="78"/><line x1="64" y1="22" x2="64" y2="90"/></svg></a>
       <a href="#civilisation-research-landscape" data-page="landscape" aria-label="The Landscape" title="The Landscape"><svg viewBox="-6 -6 112 112" aria-hidden="true"><polyline points="4,86 36,38 56,66 70,48 96,86"/><line x1="4" y1="86" x2="96" y2="86"/><circle cx="74" cy="22" r="9"/></svg></a>
       <a href="#theproject" data-page="home" aria-label="About" title="About"><svg viewBox="-4.1 -4.1 108.1 108.1" aria-hidden="true"><circle cx="50" cy="50" r="40"/><line x1="50" y1="44" x2="50" y2="72"/><line x1="50" y1="28" x2="50" y2="31"/></svg></a>
       <a href="#infinite" data-page="infinite" aria-label="Infinite" title="Infinite" hidden><svg viewBox="-6.8 -6.8 113.5 113.5" aria-hidden="true"><rect x="8" y="30" width="62" height="58"/><polyline points="22,30 22,21 80,21 80,72 70,72"/><polyline points="36,21 36,12 92,12 92,60 80,60"/></svg></a>
@@ -2164,8 +2164,8 @@
         '<li><strong>The Cybernetic Economics lineage:</strong> across Buckminster Fuller (1969), Jacque Fresco (1985), Stafford Beer (1971), Daniel Schmachtenberger (2017, 21), Peter Joseph (2014, 17, 25)</li>',
         '</ul>',
 
-        '<h2 class="has-icon"><a class="h-icon" href="#concepts" aria-label="The Map"><svg viewBox="-9.5 -9.5 118.9 118.9" aria-hidden="true"><polygon points="6,22 36,10 64,22 94,10 94,78 64,90 36,78 6,90"/><line x1="36" y1="10" x2="36" y2="78"/><line x1="64" y1="22" x2="64" y2="90"/></svg></a>The Map</h2>',
-        '<p><a href="#">The map</a> has four subpages for – concepts of the <a href="#concepts">civilisation research paradigm</a>, nodes in the <a href="#civilisation-research-landscape">civilisation research landscape</a>, my own <a href="#conceptual-engineerings">conceptual engineerings</a> and an <a href="#a-z">alphabetical A–Z</a> (this can also be navigated via the sidebar).</p>',
+        '<h2 class="has-icon"><a class="h-icon" href="#civilisation-research-paradigm" aria-label="The Map"><svg viewBox="-9.5 -9.5 118.9 118.9" aria-hidden="true"><polygon points="6,22 36,10 64,22 94,10 94,78 64,90 36,78 6,90"/><line x1="36" y1="10" x2="36" y2="78"/><line x1="64" y1="22" x2="64" y2="90"/></svg></a>The Map</h2>',
+        '<p><a href="#">The map</a> has four subpages for – concepts of the <a href="#civilisation-research-paradigm">civilisation research paradigm</a>, nodes in the <a href="#civilisation-research-landscape">civilisation research landscape</a>, my own <a href="#conceptual-engineerings">conceptual engineerings</a> and an <a href="#a-z">alphabetical A–Z</a> (this can also be navigated via the sidebar).</p>',
         '<!--TOTALS-->',
 
         '<h2 class="has-icon"><a class="h-icon" href="https://maxramsahoye.github.io/max/" aria-label="Max Ramsahoye"><svg viewBox="-9.5 -9.5 118.9 118.9" aria-hidden="true"><polygon points="10,90 10,10 30,10 50,40 70,10 90,10 90,90 70,90 70,46 50,74 30,46 30,90"/></svg></a>The Cartographer</h2>',
@@ -2360,7 +2360,7 @@
       title: 'The Two Subcultures',
       coined: true,
       refs: ['C. P. Snow, <em>The Two Cultures and the Scientific Revolution</em> (1959).'],
-      html: '<p><em>The two subcultures</em> adapts C. P. Snow’s “two cultures” (1959) – the gulf he saw between the sciences and the humanities – to the field of civilisation research itself, which has grown up largely outside the universities in two distinct subcultures. The first is the <a href="#para-academic-space">para-academic</a> space of rationalism, effective altruism, existential risk and AI alignment: analytic, quantitative and institutionally organised, focused on <a href="#macrostrategy">macrostrategy</a>, catastrophic risk and the long-term future. The second is the <a href="#meta-space">meta</a> space of <a href="#metamodernism">metamodernism</a>, Game B, integral theory and the liminal web: synthetic, developmental and culturally oriented, focused on the <a href="#metacrisis">metacrisis</a>, sensemaking and the transformation of culture and consciousness. Each sees what the other tends to miss – the one the hard constraints of technology, game theory and risk, the other the deeper roots of the crisis in meaning, values and ways of knowing – and each is easily dismissed by the other, as naive technocracy or as vague mysticism. A <a href="#civilisation-research-paradigm">civilisation research paradigm</a> worth the name would need to bridge them.</p>'
+      html: '<p><em>The two subcultures</em> adapts C. P. Snow’s “two cultures” (1959) – the gulf he saw between the sciences and the humanities – to the field of civilisation research itself, which has grown up largely outside the universities in two distinct subcultures. The first is the <a href="#para-academic-space">para-academic</a> space of rationalism, effective altruism, existential risk and AI alignment: analytic, quantitative and institutionally organised, focused on <a href="#macrostrategy">macrostrategy</a>, catastrophic risk and the long-term future. The second is the <a href="#meta-space">meta</a> space of <a href="#metamodernism">metamodernism</a>, Game B, integral theory and the liminal web: synthetic, developmental and culturally oriented, focused on the <a href="#metacrisis">metacrisis</a>, sensemaking and the transformation of culture and consciousness. Each sees what the other tends to miss – the one the hard constraints of technology, game theory and risk, the other the deeper roots of the crisis in meaning, values and ways of knowing – and each is easily dismissed by the other, as naive technocracy or as vague mysticism. A <a href="#crp">civilisation research paradigm</a> worth the name would need to bridge them.</p>'
     },
     {
       id: 'the-mechanics-of-meta-utopia',
@@ -5815,7 +5815,7 @@
       html: '<p><em>Civilisation-scale</em> is the scale at which civilisation itself becomes the unit of analysis and action: the whole human world-system, across its full span of time, rather than any single nation, market or generation. Problems at this scale – planetary boundaries, exponential technology, the coordination of billions – cannot be seen from within narrower frames, and cannot be solved by actors who operate only within them.</p><p>Civilisation theory is theory applied at a civilisation-scale: it treats the initial conditions, developmental process and dominant paradigm of civilisation as objects of study in their own right. See <a href="#macrohistory">macrohistory</a> and <a href="#civilisational-risk">civilisational risk</a>.</p>'
     },
     {
-      id: 'civilisation-research-paradigm',
+      id: 'crp',
       title: 'Civilisation Research Paradigm',
       order: 0,
       coined: true,
@@ -12906,7 +12906,7 @@
   function curatedGroups() {
     var sections = childrenOf(ROOT.id), sets = sectionSets(sections);
     return [
-      { name: 'Foundation', items: [byId['civilisation-theory'], byId['civilisation-research-paradigm'], byId['civilization-research-institute'], byId['civilization-emerging'], byId['the-two-subcultures']] },
+      { name: 'Foundation', items: [byId['civilisation-theory'], byId['crp'], byId['civilization-research-institute'], byId['civilization-emerging'], byId['the-two-subcultures']] },
       { name: 'Civilisational', subs: [
         { name: 'I', items: sets[0] },
         { name: 'II', items: [byId['civilisational-collapse'], byId['civilisational-risk'], byId['civilisation-scale'], byId['civilisational-paradigm'], byId['civilisational-sanity']] }
@@ -12963,7 +12963,7 @@
   }
 
   // The addresses of the Map's five views
-  var MAP_VIEWS = { ab: 'theproject', cs: 'concepts', rl: 'civilisation-research-landscape', az: 'a-z', ce: 'conceptual-engineerings', cp: 'consilience-project' };
+  var MAP_VIEWS = { ab: 'theproject', cs: 'civilisation-research-paradigm', rl: 'civilisation-research-landscape', az: 'a-z', ce: 'conceptual-engineerings', cp: 'consilience-project' };
   function mapViewHref(v) { return '#' + MAP_VIEWS[v]; }
   // The A–Z's letters fill three columns in reading order with no later letter set higher than an
   // earlier one: each goes, in turn, to whichever column lets it start highest, but never above
@@ -13005,13 +13005,13 @@
   function render() {
     var id = decodeURIComponent(location.hash.replace(/^#/, ''));
     // (former Map addresses, #the-map and #the-map/…, lead on to the bare ones; a bare # is dropped)
-    if (id === 'the-map/civilisation-research-paradigm') id = 'concepts';
+    if (id === 'concepts') id = 'civilisation-research-paradigm';   // (the Paradigm view's address for a time)
     else if (id.indexOf('the-map/') === 0) id = id.slice(8);
     else if (id === 'the-map') id = '';
     if (id !== decodeURIComponent(location.hash.replace(/^#/, '')) || /#$/.test(location.href)) history.replaceState(null, '', id ? '#' + id : location.pathname + location.search);
     if (MOVED[id]) { id = MOVED[id]; history.replaceState(null, '', '#' + id); }
     if (id === 'infinite' && !SHOW_INFINITE) id = '';
-    // The Map's views have their own addresses (#theproject, #concepts, …): the Map, opened on that
+    // The Map's views have their own addresses (#theproject, #civilisation-research-paradigm, …): the Map, opened on that
     // view. With no address at all, the Map's opening.
     var mapView = null;
     Object.keys(MAP_VIEWS).forEach(function (v) { if (id === MAP_VIEWS[v]) mapView = v; });
@@ -13159,7 +13159,7 @@
     if (!c || c === ROOT || PAGES[c.id] || root.classList.contains('main-page') || root.classList.contains('page-map')) return null;
     if (c.cpOnly) return '#consilience-project';
     var path = crumbPath(c);
-    return c.kind === 'node' || (path && path[0] === CRL_HEAD) ? '#civilisation-research-landscape' : '#concepts';
+    return c.kind === 'node' || (path && path[0] === CRL_HEAD) ? '#civilisation-research-landscape' : '#civilisation-research-paradigm';
   }
   function updateBack() { backBtn.disabled = trail.length < 2 && !backFallback(); }
   backBtn.addEventListener('click', function () {
