@@ -1,2 +1,2 @@
 # civilisationtheory
-https://maxramsahoye.github.io/civilisationtheory/
+https://maxramsahoye.github.io/civilisationtheory.map/
